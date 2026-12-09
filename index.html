@@ -6,7 +6,7 @@
 <title>Gigi's Yarn Shop</title>
 <meta name="claude:search" content="Gigi's Yarn Shop: a personal portfolio website, styled as a bright, blush-pink modern yarn boutique. Visitors start on the sidewalk, open the shop door, then scroll to walk sideways through a pixel-art shop and find four yarn displays: education, job experience, portfolio or personal art. Each one opens as a printed knitting pattern with materials, gauge, abbreviations and row-by-row instructions that can be ticked off. Also known as a resume site, creative CV or knitting-themed portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Pixelify+Sans:wght@600&family=Space+Mono:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Pacifico&family=Pixelify+Sans:wght@600&family=Space+Mono:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright, clean, friendly: a modern design-led yarn boutique on a sunny afternoon
    IDEA: a minimalist yarn shop; each skein sits in a white grid cubby, and its pattern opens as a crisp printed leaflet
@@ -372,14 +372,17 @@ const swatch=(y,i)=>{const c=swCols[i],bg=mix(c,'#ffffff',.8),tx=mix(c,'#ffffff'
 
 
 const m=(a,n)=>((a%n)+n)%n;
-const pball=(cx,cy,r,c)=>{const d=shade(c,-70),dd=shade(c,-110),l=shade(c,55);let s='';
- for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const q=Math.hypot(x+.5,y+.5);if(q>r)continue;let f=c;
-  if(m(x+y*2,5)===0||(x+y>0&&m(x*2-y,6)===0))f=d;
-  if(x+y<-r*.7&&q<r-1.5&&m(x+y,3))f=l;
-  if(x+y>r*.9)f=m(x+y,2)?d:f;
-  if(q>r-1)f=dd;
+const pball=(cx,cy,r,c)=>{const hi=shade(c,60),mid=shade(c,-30),sh=shade(c,-62),ln=shade(c,-85),lnh=shade(c,-45),ol=shade(c,-125);let s='';
+ const nz=v=>{const l=Math.hypot(...v);return v.map(k=>k/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],fr=v=>v-Math.floor(v),cl=v=>Math.max(-1,Math.min(1,v));
+ const L=nz([-.55,-.65,.55]),A=nz([.55,.8,.1]),B=nz([-.75,.4,.55]),C=nz([.6,-.2,.75]),bands=Math.max(1.5,r/2.4);
+ for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const px=x+.5,py=y+.5,d=Math.hypot(px,py);if(d>r)continue;let f;
+  if(d>r-1)f=ol;else{const p=[px/r,py/r,Math.sqrt(Math.max(0,r*r-d*d))/r],lit=dot(p,L);
+   f=lit>.62?hi:lit>.12?c:lit>-.3?mid:sh;
+   const useB=dot(p,C)>.25,ang=Math.asin(cl(dot(p,useB?B:A))),band=fr((ang/Math.PI+.5)*bands*2);
+   if(band<.3)f=lit>.62?c:lit>.12?lnh:ln;
+   if(useB&&Math.abs(dot(p,C)-.25)<.08&&r>5)f=ln}
   s+=`<rect x="${cx+x}" y="${cy+y}" width="1.03" height="1.03" fill="${f}"/>`}
- s+=`<rect x="${cx+r-2}" y="${cy+r-1}" width="${Math.max(2,r>>1)}" height="1" fill="${dd}"/>`;
+ s+=`<rect x="${cx+r-2}" y="${cy+r-1}" width="${Math.max(2,r>>1)}" height="1" fill="${ol}"/>`;
  return s};
 
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
@@ -454,7 +457,7 @@ R(0,0,320,180,'url(#sky)');
 R(0,30,40,140,'#e6d6da');R(280,22,40,148,'#cfd8dc');
 for(let y=36;y<150;y+=14){R(8,y,10,8,'#bfc9cf');R(24,y,10,8,'#bfc9cf');R(288,y-6,10,8,'#e9f1f5');R(304,y-6,10,8,'#e9f1f5')}
 R(40,10,240,140,'#fdf3f5');R(40,10,240,4,INK);R(40,14,240,1,'#e8d3da');
-R(84,22,152,20,INK);T(160,35.5,"GIGI'S YARN SHOP",8.6,'#ffffff');
+R(84,18,152,28,INK);P.push(`<g id="signTxt" transform="translate(161 37) skewX(-16)"><text x="0" y="0" font-family="Pixelify Sans,monospace" font-weight="600" font-size="12.5" fill="#f6c453" text-anchor="middle" stroke="#7a4f12" stroke-width=".4" paint-order="stroke">Gigi's Yarn Shop</text></g>`);
 R(52,48,216,6,INK);R(52,54,216,2,'#4a3540');
 // left window with display
 sky(58,62,80,76,'sky');
@@ -488,6 +491,13 @@ P.push(`<g class="pet" data-pet="emilio" tabindex="0" role="button" aria-label="
 sprite(126,144,['b.......b..','bb.....bb..','bbdbdbdbb..','bybbdbbyb..','bbbbnbbbb..','.bbwwwbb...','..bbbbb....','.bdbbbdb...','.bbdbdbb...','bdbbbbbdb..','bbdbbbdbb.d','bbbdbdbbb.b','bbbbbbbbbdb','.ll.b.ll.b.'],{b:'#8a6a4f',d:'#4a3526',l:'#c9ab8a',y:'#e8b33a',n:'#e39a8f',w:'#efe6dc'});
 P.push('</g></g>');
 const front=document.getElementById('front');front.innerHTML=P.join('');
+const pixelSign=()=>{try{const SWc=300,SHc=52,cv=document.createElement('canvas');cv.width=SWc;cv.height=SHc;const g=cv.getContext('2d');
+ g.font='30px Pacifico';if(!document.fonts.check('30px Pacifico'))return;g.textAlign='center';g.fillStyle='#000';g.fillText("Gigi's Yarn Shop",SWc/2,33);
+ const d=g.getImageData(0,0,SWc,SHc).data,on=(x,y)=>x>=0&&y>=0&&x<SWc&&y<SHc&&d[(y*SWc+x)*4+3]>105;let o='',f='';
+ for(let y=0;y<SHc;y++)for(let x=0;x<SWc;x++){if(on(x,y))f+=`<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`;
+  else if(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))o+=`<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`}
+ const el=document.getElementById('signTxt');el.setAttribute('transform','translate(85 19) scale(.5)');el.innerHTML=`<g fill="#7a4f12">${o}</g><g fill="#f6c453">${f}</g>`}catch(e){}};
+document.fonts.load('30px Pacifico').then(pixelSign).catch(()=>{});
 const fitFront=()=>front.setAttribute('viewBox',matchMedia('(max-width:700px)').matches?'96 6 128 166':'0 0 320 180');fitFront();addEventListener('resize',fitFront);
 
 /* ---------- inside: the walk-through ---------- */
